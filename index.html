@@ -1,1 +1,93 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Client</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080a10;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ min-height:100vh;
+}
+.client{
+ width:900px;max-width:95%;
+ background:#111520;border:1px solid #293247;
+ border-radius:14px;overflow:hidden;
+ box-shadow:0 0 50px #000;
+}
+header{
+ padding:22px;background:#171e2d;
+ border-bottom:1px solid #293247;
+ display:flex;justify-content:space-between;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b7bff}
+.content{display:flex;min-height:480px}
+nav{width:180px;padding:20px;background:#0d111b}
+nav button{
+ width:100%;padding:13px;margin-bottom:8px;
+ border:0;border-radius:7px;background:#1a2131;
+ color:white;text-align:left;cursor:pointer;
+}
+nav button:hover,.active{background:#6555d9!important}
+main{padding:25px;flex:1}
+h2{margin-top:0}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.module{
+ background:#1b2232;border:1px solid #303a50;
+ border-radius:9px;padding:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.toggle{accent-color:#8877ff;width:18px;height:18px}
+.status{color:#8e83ff;font-size:12px}
+footer{padding:14px;color:#777;text-align:center}
+</style>
+</head>
+<body>
+<div class="client">
+<header>
+ <div class="logo">✦ SHADOW CLIENT</div>
+ <div>v1.0 | VISUAL EDITION</div>
+</header>
+<div class="content">
+<nav>
+ <button class="active" onclick="showPage('combat',this)">Combat</button>
+ <button onclick="showPage('visuals',this)">Visuals</button>
+ <button onclick="showPage('world',this)">World</button>
+ <button onclick="showPage('settings',this)">Settings</button>
+</nav>
+<main>
+<h2 id="heading">Combat Modules</h2>
+<p class="status">CUSTOM CLIENT INTERFACE</p>
+<div class="modules" id="modules"></div>
+</main>
+</div>
+<footer>SHADOW CLIENT • CUSTOM INTERFACE</footer>
+</div>
+<script>
+const pages={
+ combat:["Aim Display","Click Display","CPS Counter"],
+ visuals:["Player ESP (Preview)","Tracers (Preview)","Name Tags","Coordinates HUD"],
+ world:["Waypoint Manager","Base Notes","Chunk Viewer (Preview)"],
+ settings:["Dark Theme","Animations","Show Notifications"]
+};
+function showPage(page,button){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.getElementById("heading").textContent=page.toUpperCase()+" Modules";
+ const box=document.getElementById("modules");
+ box.innerHTML="";
+ pages[page].forEach(name=>{
+  const item=document.createElement("div");
+  item.className="module";
+  item.innerHTML=`<span>${name}</span><input class="toggle" type="checkbox">`;
+  box.appendChild(item);
+ });
+}
+showPage("combat",document.querySelector("nav button"));
+</script>
+</body>
+</html>
