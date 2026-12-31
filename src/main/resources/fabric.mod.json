@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "shadowclient",
+  "version": "${version}",
+  "name": "Shadow Client",
+  "description": "A custom Minecraft client interface.",
+  "authors": ["ShadowClient"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.shadowclient.ShadowClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.10",
+    "java": ">=21"
+  }
+}
